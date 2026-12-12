@@ -1,0 +1,877 @@
+{
+  "widgetApi": 1,
+  "runtime": "studio-native-v1",
+  "widgets": [
+    {
+      "name": "GitHub Repos",
+      "id": "repos",
+      "kind": "scene",
+      "background": "#0d131d",
+      "accent": "#62e6ab",
+      "textColor": "#f0f6fc",
+      "studio": {
+        "api": 2,
+        "live": {
+          "api": 1,
+          "secretLabel": "GitHub access token",
+          "interval": 120,
+          "expandedSlots": 5,
+          "pageSeconds": 10
+        },
+        "settings": {
+          "api": 1,
+          "fields": [
+            {
+              "key": "repositories",
+              "label": "Repository names",
+              "type": "string",
+              "default": "",
+              "maxLength": 2048,
+              "help": "Leave blank for all non-archived repositories you own. Separate names with commas."
+            }
+          ]
+        },
+        "help": "Use a fine-grained GitHub token with read access to Issues and Pull requests. Core needs internet access.",
+        "layout": {
+          "large": {
+            "elements": [
+              {
+                "op": "text",
+                "box": [
+                  0,
+                  0,
+                  1000,
+                  160
+                ],
+                "text": "{values.title}",
+                "size": 18,
+                "bold": true,
+                "align": "center",
+                "color": "#f0f6fc"
+              },
+              {
+                "op": "group",
+                "box": [
+                  0,
+                  0,
+                  1000,
+                  1000
+                ],
+                "when": "values.live.data.ready",
+                "children": [
+                  {
+                    "op": "text",
+                    "box": [
+                      40,
+                      153,
+                      920,
+                      320
+                    ],
+                    "text": "{values.live.data.total}",
+                    "size": 76,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#f0f6fc"
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      120,
+                      460,
+                      760,
+                      94
+                    ],
+                    "text": "OPEN",
+                    "size": 16,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#a2b3c9"
+                  },
+                  {
+                    "op": "rect",
+                    "box": [
+                      45,
+                      600,
+                      435,
+                      292
+                    ],
+                    "color": "#192433",
+                    "radius": 14
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      65,
+                      607,
+                      395,
+                      164
+                    ],
+                    "text": "{values.live.data.issues}",
+                    "size": 31,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#62e6ab"
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      65,
+                      762,
+                      395,
+                      103
+                    ],
+                    "text": "Issues",
+                    "size": 18,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#a2b3c9"
+                  },
+                  {
+                    "op": "rect",
+                    "box": [
+                      520,
+                      600,
+                      435,
+                      292
+                    ],
+                    "color": "#192433",
+                    "radius": 14
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      540,
+                      607,
+                      395,
+                      164
+                    ],
+                    "text": "{values.live.data.prs}",
+                    "size": 31,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#c4a4ff"
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      540,
+                      762,
+                      395,
+                      103
+                    ],
+                    "text": "PRs",
+                    "size": 18,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#a2b3c9"
+                  },
+                  {
+                    "op": "rect",
+                    "box": [
+                      420,
+                      941,
+                      160,
+                      14
+                    ],
+                    "color": "#60748e",
+                    "radius": 2
+                  }
+                ]
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Connect in Studio",
+                "size": 24,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "setup"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Deploy to Core",
+                "size": 24,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "deploy"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Refreshing…",
+                "size": 24,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "loading"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Check Core connection",
+                "size": 24,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "error"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Studio offline",
+                "size": 24,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "offline"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "{values.live.data.error}",
+                "size": 24,
+                "bold": true,
+                "align": "center",
+                "color": "#ffcd70",
+                "when": "values.live.data.error"
+              }
+            ]
+          },
+          "small": {
+            "elements": [
+              {
+                "op": "text",
+                "box": [
+                  0,
+                  0,
+                  1000,
+                  160
+                ],
+                "text": "{values.title}",
+                "size": 18,
+                "bold": true,
+                "align": "center",
+                "color": "#f0f6fc"
+              },
+              {
+                "op": "group",
+                "box": [
+                  0,
+                  0,
+                  1000,
+                  1000
+                ],
+                "when": "values.live.data.ready",
+                "children": [
+                  {
+                    "op": "text",
+                    "box": [
+                      40,
+                      153,
+                      920,
+                      320
+                    ],
+                    "text": "{values.live.data.total}",
+                    "size": 43,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#f0f6fc"
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      120,
+                      460,
+                      760,
+                      94
+                    ],
+                    "text": "OPEN",
+                    "size": 9,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#a2b3c9"
+                  },
+                  {
+                    "op": "rect",
+                    "box": [
+                      45,
+                      600,
+                      435,
+                      292
+                    ],
+                    "color": "#192433",
+                    "radius": 7
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      65,
+                      607,
+                      395,
+                      164
+                    ],
+                    "text": "{values.live.data.issues}",
+                    "size": 17,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#62e6ab"
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      65,
+                      762,
+                      395,
+                      103
+                    ],
+                    "text": "Issues",
+                    "size": 10,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#a2b3c9"
+                  },
+                  {
+                    "op": "rect",
+                    "box": [
+                      520,
+                      600,
+                      435,
+                      292
+                    ],
+                    "color": "#192433",
+                    "radius": 7
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      540,
+                      607,
+                      395,
+                      164
+                    ],
+                    "text": "{values.live.data.prs}",
+                    "size": 17,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#c4a4ff"
+                  },
+                  {
+                    "op": "text",
+                    "box": [
+                      540,
+                      762,
+                      395,
+                      103
+                    ],
+                    "text": "PRs",
+                    "size": 10,
+                    "bold": true,
+                    "align": "center",
+                    "color": "#a2b3c9"
+                  },
+                  {
+                    "op": "rect",
+                    "box": [
+                      420,
+                      941,
+                      160,
+                      14
+                    ],
+                    "color": "#60748e",
+                    "radius": 2
+                  }
+                ]
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Connect in Studio",
+                "size": 13,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "setup"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Deploy to Core",
+                "size": 13,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "deploy"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Refreshing…",
+                "size": 13,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "loading"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Check Core connection",
+                "size": 13,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "error"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "Studio offline",
+                "size": 13,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.status",
+                "equals": "offline"
+              },
+              {
+                "op": "text",
+                "box": [
+                  25,
+                  325,
+                  950,
+                  350
+                ],
+                "text": "{values.live.data.error}",
+                "size": 13,
+                "bold": true,
+                "align": "center",
+                "color": "#ffcd70",
+                "when": "values.live.data.error"
+              }
+            ]
+          },
+          "expanded": [
+            {
+              "op": "group",
+              "box": [
+                0,
+                0,
+                1000,
+                1000
+              ],
+              "children": [
+                {
+                  "op": "text",
+                  "box": [
+                    19,
+                    35,
+                    162,
+                    165
+                  ],
+                  "text": "@{values.live.data.login}",
+                  "size": 26,
+                  "bold": true,
+                  "align": "left",
+                  "color": "#f0f6fc"
+                },
+                {
+                  "op": "text",
+                  "box": [
+                    19,
+                    212,
+                    162,
+                    125
+                  ],
+                  "text": "{values.live.data.count} repos",
+                  "size": 19,
+                  "bold": false,
+                  "align": "left",
+                  "color": "#a2b3c9"
+                },
+                {
+                  "op": "text",
+                  "box": [
+                    19,
+                    378,
+                    164,
+                    205
+                  ],
+                  "text": "{values.live.data.total} open",
+                  "size": 34,
+                  "bold": true,
+                  "align": "left",
+                  "color": "#f0f6fc"
+                },
+                {
+                  "op": "text",
+                  "box": [
+                    19,
+                    610,
+                    78,
+                    138
+                  ],
+                  "text": "{values.live.data.issues} issues",
+                  "size": 20,
+                  "bold": true,
+                  "align": "left",
+                  "color": "#62e6ab"
+                },
+                {
+                  "op": "text",
+                  "box": [
+                    100,
+                    610,
+                    82,
+                    138
+                  ],
+                  "text": "{values.live.data.prs} PRs",
+                  "size": 20,
+                  "bold": true,
+                  "align": "left",
+                  "color": "#c4a4ff"
+                },
+                {
+                  "op": "text",
+                  "box": [
+                    19,
+                    798,
+                    162,
+                    135
+                  ],
+                  "text": "{values.live.data.page}",
+                  "size": 18,
+                  "bold": false,
+                  "align": "left",
+                  "color": "#a2b3c9"
+                },
+                {
+                  "op": "rect",
+                  "box": [
+                    190,
+                    60,
+                    1,
+                    880
+                  ],
+                  "color": "#2d3b4e",
+                  "radius": 0
+                },
+                {
+                  "op": "grid",
+                  "source": "values.live.data.rows",
+                  "columns": 5,
+                  "gap": 10,
+                  "box": [
+                    204,
+                    53,
+                    785,
+                    894
+                  ],
+                  "children": [
+                    {
+                      "op": "rect",
+                      "box": [
+                        0,
+                        0,
+                        1000,
+                        1000
+                      ],
+                      "color": "#192433",
+                      "radius": 15
+                    },
+                    {
+                      "op": "text",
+                      "box": [
+                        60,
+                        38,
+                        880,
+                        190
+                      ],
+                      "text": "{item.name}",
+                      "size": 22,
+                      "bold": true,
+                      "align": "left",
+                      "color": "#f0f6fc"
+                    },
+                    {
+                      "op": "rect",
+                      "box": [
+                        60,
+                        264,
+                        880,
+                        5
+                      ],
+                      "color": "#304055",
+                      "radius": 0
+                    },
+                    {
+                      "op": "text",
+                      "box": [
+                        55,
+                        286,
+                        420,
+                        244
+                      ],
+                      "text": "{item.issues}",
+                      "size": 35,
+                      "bold": true,
+                      "align": "center",
+                      "color": "#62e6ab"
+                    },
+                    {
+                      "op": "text",
+                      "box": [
+                        55,
+                        535,
+                        420,
+                        135
+                      ],
+                      "text": "Issues",
+                      "size": 18,
+                      "bold": false,
+                      "align": "center",
+                      "color": "#a2b3c9"
+                    },
+                    {
+                      "op": "text",
+                      "box": [
+                        520,
+                        286,
+                        420,
+                        244
+                      ],
+                      "text": "{item.prs}",
+                      "size": 35,
+                      "bold": true,
+                      "align": "center",
+                      "color": "#c4a4ff"
+                    },
+                    {
+                      "op": "text",
+                      "box": [
+                        520,
+                        535,
+                        420,
+                        135
+                      ],
+                      "text": "PRs",
+                      "size": 18,
+                      "bold": false,
+                      "align": "center",
+                      "color": "#a2b3c9"
+                    },
+                    {
+                      "op": "text",
+                      "box": [
+                        48,
+                        758,
+                        440,
+                        158
+                      ],
+                      "text": "Stars {item.stars}",
+                      "size": 19,
+                      "bold": true,
+                      "align": "center",
+                      "color": "#ffcd70"
+                    },
+                    {
+                      "op": "text",
+                      "box": [
+                        500,
+                        758,
+                        450,
+                        158
+                      ],
+                      "text": "Forks {item.forks}",
+                      "size": 18,
+                      "bold": false,
+                      "align": "center",
+                      "color": "#a2b3c9"
+                    }
+                  ]
+                },
+                {
+                  "op": "text",
+                  "box": [
+                    205,
+                    250,
+                    760,
+                    500
+                  ],
+                  "text": "No active repositories",
+                  "size": 26,
+                  "bold": false,
+                  "align": "center",
+                  "color": "#a2b3c9",
+                  "unless": "values.live.data.count"
+                }
+              ],
+              "when": "values.live.data.ready"
+            },
+            {
+              "op": "text",
+              "box": [
+                25,
+                325,
+                950,
+                350
+              ],
+              "text": "Connect in Studio",
+              "size": 30,
+              "bold": true,
+              "align": "center",
+              "color": "#a2b3c9",
+              "when": "values.live.status",
+              "equals": "setup"
+            },
+            {
+              "op": "text",
+              "box": [
+                25,
+                325,
+                950,
+                350
+              ],
+              "text": "Deploy to Core",
+              "size": 30,
+              "bold": true,
+              "align": "center",
+              "color": "#a2b3c9",
+              "when": "values.live.status",
+              "equals": "deploy"
+            },
+            {
+              "op": "text",
+              "box": [
+                25,
+                325,
+                950,
+                350
+              ],
+              "text": "Refreshing…",
+              "size": 30,
+              "bold": true,
+              "align": "center",
+              "color": "#a2b3c9",
+              "when": "values.live.status",
+              "equals": "loading"
+            },
+            {
+              "op": "text",
+              "box": [
+                25,
+                325,
+                950,
+                350
+              ],
+              "text": "Check Core connection",
+              "size": 30,
+              "bold": true,
+              "align": "center",
+              "color": "#a2b3c9",
+              "when": "values.live.status",
+              "equals": "error"
+            },
+            {
+              "op": "text",
+              "box": [
+                25,
+                325,
+                950,
+                350
+              ],
+              "text": "Studio offline",
+              "size": 30,
+              "bold": true,
+              "align": "center",
+              "color": "#a2b3c9",
+              "when": "values.live.status",
+              "equals": "offline"
+            },
+            {
+              "op": "text",
+              "box": [
+                25,
+                325,
+                950,
+                350
+              ],
+              "text": "{values.live.data.error}",
+              "size": 30,
+              "bold": true,
+              "align": "center",
+              "color": "#ffcd70",
+              "when": "values.live.data.error"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
