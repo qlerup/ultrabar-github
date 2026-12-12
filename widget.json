@@ -13,25 +13,11 @@
         "api": 2,
         "live": {
           "api": 1,
-          "secretLabel": "GitHub access token",
-          "interval": 120,
+          "interval": 30,
           "expandedSlots": 5,
           "pageSeconds": 10
         },
-        "settings": {
-          "api": 1,
-          "fields": [
-            {
-              "key": "repositories",
-              "label": "Repository names",
-              "type": "string",
-              "default": "",
-              "maxLength": 2048,
-              "help": "Leave blank for all non-archived repositories you own. Separate names with commas."
-            }
-          ]
-        },
-        "help": "Use a fine-grained GitHub token with read access to Issues and Pull requests. Core needs internet access.",
+        "help": "Sign in with the code displayed on Core. Open GitHub Repos on Core to manage your account and repositories.",
         "layout": {
           "large": {
             "elements": [
@@ -181,12 +167,57 @@
               {
                 "op": "text",
                 "box": [
+                  30,
+                  190,
+                  940,
+                  180
+                ],
+                "text": "{values.live.data.notice}",
+                "size": 24,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.data.notice"
+              },
+              {
+                "op": "text",
+                "box": [
+                  20,
+                  385,
+                  960,
+                  180
+                ],
+                "text": "{values.live.data.detail}",
+                "size": 24,
+                "bold": true,
+                "align": "center",
+                "color": "#f0f6fc",
+                "when": "values.live.data.notice"
+              },
+              {
+                "op": "text",
+                "box": [
+                  35,
+                  600,
+                  930,
+                  235
+                ],
+                "text": "{values.live.data.code}",
+                "size": 32,
+                "bold": true,
+                "align": "center",
+                "color": "#62e6ab",
+                "when": "values.live.data.notice"
+              },
+              {
+                "op": "text",
+                "box": [
                   25,
                   325,
                   950,
                   350
                 ],
-                "text": "Connect in Studio",
+                "text": "Open GitHub Repos",
                 "size": 24,
                 "bold": true,
                 "align": "center",
@@ -423,12 +454,57 @@
               {
                 "op": "text",
                 "box": [
+                  30,
+                  190,
+                  940,
+                  180
+                ],
+                "text": "{values.live.data.notice}",
+                "size": 13,
+                "bold": true,
+                "align": "center",
+                "color": "#a2b3c9",
+                "when": "values.live.data.notice"
+              },
+              {
+                "op": "text",
+                "box": [
+                  20,
+                  385,
+                  960,
+                  180
+                ],
+                "text": "{values.live.data.detail}",
+                "size": 13,
+                "bold": true,
+                "align": "center",
+                "color": "#f0f6fc",
+                "when": "values.live.data.notice"
+              },
+              {
+                "op": "text",
+                "box": [
+                  35,
+                  600,
+                  930,
+                  235
+                ],
+                "text": "{values.live.data.code}",
+                "size": 18,
+                "bold": true,
+                "align": "center",
+                "color": "#62e6ab",
+                "when": "values.live.data.notice"
+              },
+              {
+                "op": "text",
+                "box": [
                   25,
                   325,
                   950,
                   350
                 ],
-                "text": "Connect in Studio",
+                "text": "Open GitHub Repos",
                 "size": 13,
                 "bold": true,
                 "align": "center",
@@ -777,12 +853,57 @@
             {
               "op": "text",
               "box": [
+                30,
+                190,
+                940,
+                180
+              ],
+              "text": "{values.live.data.notice}",
+              "size": 30,
+              "bold": true,
+              "align": "center",
+              "color": "#a2b3c9",
+              "when": "values.live.data.notice"
+            },
+            {
+              "op": "text",
+              "box": [
+                20,
+                385,
+                960,
+                180
+              ],
+              "text": "{values.live.data.detail}",
+              "size": 30,
+              "bold": true,
+              "align": "center",
+              "color": "#f0f6fc",
+              "when": "values.live.data.notice"
+            },
+            {
+              "op": "text",
+              "box": [
+                35,
+                600,
+                930,
+                235
+              ],
+              "text": "{values.live.data.code}",
+              "size": 40,
+              "bold": true,
+              "align": "center",
+              "color": "#62e6ab",
+              "when": "values.live.data.notice"
+            },
+            {
+              "op": "text",
+              "box": [
                 25,
                 325,
                 950,
                 350
               ],
-              "text": "Connect in Studio",
+              "text": "Open GitHub Repos",
               "size": 30,
               "bold": true,
               "align": "center",

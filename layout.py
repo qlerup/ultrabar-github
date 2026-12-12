@@ -16,10 +16,13 @@ def val(key):
     return '{'+DATA+key+'}'
 
 def messages(size):
-    labels={'setup':'Connect in Studio','deploy':'Deploy to Core','loading':'Refreshing…',
+    labels={'setup':'Open GitHub Repos','deploy':'Deploy to Core','loading':'Refreshing…',
             'error':'Check Core connection','offline':'Studio offline'}
     box=[25,325,950,350]
-    return [text(label,box,size,GRAY,True,when='values.live.status',equals=state)
+    auth=[text(val('notice'),[30,190,940,180],size,GRAY,True,when=DATA+'notice'),
+          text(val('detail'),[20,385,960,180],size,INK,True,when=DATA+'notice'),
+          text(val('code'),[35,600,930,235],round(size*1.35),MINT,True,when=DATA+'notice')]
+    return auth+[text(label,box,size,GRAY,True,when='values.live.status',equals=state)
             for state,label in labels.items()]+[text(val('error'),box,size,GOLD,True,when=DATA+'error')]
 
 def compact(small):
@@ -58,10 +61,8 @@ def expanded():
     return [dict(op='group',box=[0,0,1000,1000],children=header,when=DATA+'ready'),*messages(30)]
 
 layout=dict(large=compact(False),small=compact(True),expanded=expanded())
-panel=dict(api=2,live=dict(api=1,secretLabel='GitHub access token',interval=120,expandedSlots=5,pageSeconds=10),
-           settings=dict(api=1,fields=[dict(key='repositories',label='Repository names',type='string',
-                default='',maxLength=2048,help='Leave blank for all non-archived repositories you own. Separate names with commas.')]),
-           help='Use a fine-grained GitHub token with read access to Issues and Pull requests. Core needs internet access.',
+panel=dict(api=2,live=dict(api=1,interval=30,expandedSlots=5,pageSeconds=10),
+           help='Sign in with the code displayed on Core. Open GitHub Repos on Core to manage your account and repositories.',
            layout=layout)
 widget=dict(name='GitHub Repos',id='repos',kind='scene',background=BG,accent=MINT,textColor=INK,studio=panel)
 package=dict(widgetApi=1,runtime='studio-native-v1',widgets=[widget])
