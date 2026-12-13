@@ -13,41 +13,55 @@
         "api": 2,
         "live": {
           "api": 1,
-          "interval": 30,
+          "interval": 120,
           "expandedSlots": 5,
-          "pageSeconds": 10
+          "pageSeconds": 10,
+          "desktop": {
+            "clientId": "Iv23lieoBaYRSh5nVJYo",
+            "deviceUrl": "https://github.com/login/device/code",
+            "verifyUrl": "https://github.com/login/device",
+            "tokenUrl": "https://github.com/login/oauth/access_token",
+            "manageUrl": "https://github.com/apps/ultrabar-github-repos/installations/new",
+            "queryUrl": "https://api.github.com/graphql",
+            "query": "query($after:String){viewer{login repositories(first:50,after:$after,ownerAffiliations:[OWNER],isArchived:false){pageInfo{hasNextPage endCursor} nodes{name stargazerCount forkCount issues(states:OPEN){totalCount} pullRequests(states:OPEN){totalCount}}}}}",
+            "account": "viewer.login",
+            "collection": "viewer.repositories",
+            "name": "name",
+            "metrics": {
+              "issues": "issues.totalCount",
+              "prs": "pullRequests.totalCount",
+              "stars": "stargazerCount",
+              "forks": "forkCount"
+            },
+            "sum": [
+              "issues",
+              "prs"
+            ],
+            "selection": "repositories",
+            "sort": "sort",
+            "active": "onlyOpen",
+            "pageSize": 5,
+            "labels": {
+              "account": "GitHub account",
+              "connect": "Sign in with GitHub",
+              "switch": "Switch account",
+              "disconnect": "Sign out",
+              "manage": "Manage GitHub access",
+              "refresh": "Refresh repositories",
+              "all": "All repositories"
+            }
+          }
         },
         "settings": {
           "api": 1,
           "fields": [
             {
-              "key": "connection",
-              "type": "choice",
-              "label": "GitHub account",
-              "default": "connect",
-              "options": [
-                {
-                  "value": "connect",
-                  "label": "Sign in with GitHub"
-                },
-                {
-                  "value": "saved",
-                  "label": "Use saved login only"
-                },
-                {
-                  "value": "logout",
-                  "label": "Sign out on this Core"
-                }
-              ],
-              "help": "Deploy, then enter the code shown in the widget preview at github.com/login/device. All cards on this Core share one login."
-            },
-            {
               "key": "repositories",
               "type": "string",
-              "label": "Repository names",
+              "label": "Repositories",
               "maxLength": 2048,
               "default": "",
-              "help": "Separate names with commas, e.g. website, docs. Leave blank for all accessible repos. Never enter a token here."
+              "help": "Grant access using Manage GitHub access, then refresh repositories."
             },
             {
               "key": "sort",
@@ -85,7 +99,7 @@
             }
           ]
         },
-        "help": "To switch accounts, deploy Sign out on this Core first. Then select Sign in with GitHub and deploy again.",
+        "help": "Use Manage GitHub access to install the app or grant private repository access. Shows non-archived repositories you own. All GitHub cards in Studio share this account.",
         "layout": {
           "large": {
             "elements": [
@@ -235,79 +249,18 @@
               {
                 "op": "text",
                 "box": [
-                  30,
-                  190,
-                  940,
-                  180
-                ],
-                "text": "{values.live.data.notice}",
-                "size": 24,
-                "bold": true,
-                "align": "center",
-                "color": "#a2b3c9",
-                "when": "values.live.data.notice"
-              },
-              {
-                "op": "text",
-                "box": [
-                  20,
-                  385,
-                  960,
-                  180
-                ],
-                "text": "{values.live.data.detail}",
-                "size": 24,
-                "bold": true,
-                "align": "center",
-                "color": "#f0f6fc",
-                "when": "values.live.data.notice"
-              },
-              {
-                "op": "text",
-                "box": [
-                  35,
-                  600,
-                  930,
-                  235
-                ],
-                "text": "{values.live.data.code}",
-                "size": 32,
-                "bold": true,
-                "align": "center",
-                "color": "#62e6ab",
-                "when": "values.live.data.notice"
-              },
-              {
-                "op": "text",
-                "box": [
                   25,
                   325,
                   950,
                   350
                 ],
-                "text": "Open GitHub Repos",
+                "text": "Sign in via Studio",
                 "size": 24,
                 "bold": true,
                 "align": "center",
                 "color": "#a2b3c9",
                 "when": "values.live.status",
                 "equals": "setup"
-              },
-              {
-                "op": "text",
-                "box": [
-                  25,
-                  325,
-                  950,
-                  350
-                ],
-                "text": "Deploy to Core",
-                "size": 24,
-                "bold": true,
-                "align": "center",
-                "color": "#a2b3c9",
-                "when": "values.live.status",
-                "equals": "deploy"
               },
               {
                 "op": "text",
@@ -333,7 +286,7 @@
                   950,
                   350
                 ],
-                "text": "Check Core connection",
+                "text": "Check GitHub access",
                 "size": 24,
                 "bold": true,
                 "align": "center",
@@ -356,21 +309,6 @@
                 "color": "#a2b3c9",
                 "when": "values.live.status",
                 "equals": "offline"
-              },
-              {
-                "op": "text",
-                "box": [
-                  25,
-                  325,
-                  950,
-                  350
-                ],
-                "text": "{values.live.data.error}",
-                "size": 24,
-                "bold": true,
-                "align": "center",
-                "color": "#ffcd70",
-                "when": "values.live.data.error"
               }
             ]
           },
@@ -522,79 +460,18 @@
               {
                 "op": "text",
                 "box": [
-                  30,
-                  190,
-                  940,
-                  180
-                ],
-                "text": "{values.live.data.notice}",
-                "size": 13,
-                "bold": true,
-                "align": "center",
-                "color": "#a2b3c9",
-                "when": "values.live.data.notice"
-              },
-              {
-                "op": "text",
-                "box": [
-                  20,
-                  385,
-                  960,
-                  180
-                ],
-                "text": "{values.live.data.detail}",
-                "size": 13,
-                "bold": true,
-                "align": "center",
-                "color": "#f0f6fc",
-                "when": "values.live.data.notice"
-              },
-              {
-                "op": "text",
-                "box": [
-                  35,
-                  600,
-                  930,
-                  235
-                ],
-                "text": "{values.live.data.code}",
-                "size": 18,
-                "bold": true,
-                "align": "center",
-                "color": "#62e6ab",
-                "when": "values.live.data.notice"
-              },
-              {
-                "op": "text",
-                "box": [
                   25,
                   325,
                   950,
                   350
                 ],
-                "text": "Open GitHub Repos",
+                "text": "Sign in via Studio",
                 "size": 13,
                 "bold": true,
                 "align": "center",
                 "color": "#a2b3c9",
                 "when": "values.live.status",
                 "equals": "setup"
-              },
-              {
-                "op": "text",
-                "box": [
-                  25,
-                  325,
-                  950,
-                  350
-                ],
-                "text": "Deploy to Core",
-                "size": 13,
-                "bold": true,
-                "align": "center",
-                "color": "#a2b3c9",
-                "when": "values.live.status",
-                "equals": "deploy"
               },
               {
                 "op": "text",
@@ -620,7 +497,7 @@
                   950,
                   350
                 ],
-                "text": "Check Core connection",
+                "text": "Check GitHub access",
                 "size": 13,
                 "bold": true,
                 "align": "center",
@@ -643,21 +520,6 @@
                 "color": "#a2b3c9",
                 "when": "values.live.status",
                 "equals": "offline"
-              },
-              {
-                "op": "text",
-                "box": [
-                  25,
-                  325,
-                  950,
-                  350
-                ],
-                "text": "{values.live.data.error}",
-                "size": 13,
-                "bold": true,
-                "align": "center",
-                "color": "#ffcd70",
-                "when": "values.live.data.error"
               }
             ]
           },
@@ -921,79 +783,18 @@
             {
               "op": "text",
               "box": [
-                30,
-                190,
-                940,
-                180
-              ],
-              "text": "{values.live.data.notice}",
-              "size": 30,
-              "bold": true,
-              "align": "center",
-              "color": "#a2b3c9",
-              "when": "values.live.data.notice"
-            },
-            {
-              "op": "text",
-              "box": [
-                20,
-                385,
-                960,
-                180
-              ],
-              "text": "{values.live.data.detail}",
-              "size": 30,
-              "bold": true,
-              "align": "center",
-              "color": "#f0f6fc",
-              "when": "values.live.data.notice"
-            },
-            {
-              "op": "text",
-              "box": [
-                35,
-                600,
-                930,
-                235
-              ],
-              "text": "{values.live.data.code}",
-              "size": 40,
-              "bold": true,
-              "align": "center",
-              "color": "#62e6ab",
-              "when": "values.live.data.notice"
-            },
-            {
-              "op": "text",
-              "box": [
                 25,
                 325,
                 950,
                 350
               ],
-              "text": "Open GitHub Repos",
+              "text": "Sign in via Studio",
               "size": 30,
               "bold": true,
               "align": "center",
               "color": "#a2b3c9",
               "when": "values.live.status",
               "equals": "setup"
-            },
-            {
-              "op": "text",
-              "box": [
-                25,
-                325,
-                950,
-                350
-              ],
-              "text": "Deploy to Core",
-              "size": 30,
-              "bold": true,
-              "align": "center",
-              "color": "#a2b3c9",
-              "when": "values.live.status",
-              "equals": "deploy"
             },
             {
               "op": "text",
@@ -1019,7 +820,7 @@
                 950,
                 350
               ],
-              "text": "Check Core connection",
+              "text": "Check GitHub access",
               "size": 30,
               "bold": true,
               "align": "center",
@@ -1042,21 +843,6 @@
               "color": "#a2b3c9",
               "when": "values.live.status",
               "equals": "offline"
-            },
-            {
-              "op": "text",
-              "box": [
-                25,
-                325,
-                950,
-                350
-              ],
-              "text": "{values.live.data.error}",
-              "size": 30,
-              "bold": true,
-              "align": "center",
-              "color": "#ffcd70",
-              "when": "values.live.data.error"
             }
           ]
         }

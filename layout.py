@@ -1,4 +1,4 @@
-"""Generate the signed widget descriptor and original branch icon."""
+"""Generate the standalone widget descriptor and original branch icon."""
 import json
 from pathlib import Path
 from PIL import Image, ImageDraw
@@ -16,14 +16,10 @@ def val(key):
     return '{'+DATA+key+'}'
 
 def messages(size):
-    labels={'setup':'Open GitHub Repos','deploy':'Deploy to Core','loading':'Refreshing…',
-            'error':'Check Core connection','offline':'Studio offline'}
-    box=[25,325,950,350]
-    auth=[text(val('notice'),[30,190,940,180],size,GRAY,True,when=DATA+'notice'),
-          text(val('detail'),[20,385,960,180],size,INK,True,when=DATA+'notice'),
-          text(val('code'),[35,600,930,235],round(size*1.35),MINT,True,when=DATA+'notice')]
-    return auth+[text(label,box,size,GRAY,True,when='values.live.status',equals=state)
-            for state,label in labels.items()]+[text(val('error'),box,size,GOLD,True,when=DATA+'error')]
+    labels={'setup':'Sign in via Studio','loading':'Refreshing…',
+            'error':'Check GitHub access','offline':'Studio offline'}
+    return [text(label,[25,325,950,350],size,GRAY,True,when='values.live.status',equals=state)
+            for state,label in labels.items()]
 
 def compact(small):
     scale=0.56 if small else 1
@@ -61,20 +57,30 @@ def expanded():
     return [dict(op='group',box=[0,0,1000,1000],children=header,when=DATA+'ready'),*messages(30)]
 
 layout=dict(large=compact(False),small=compact(True),expanded=expanded())
-panel=dict(api=2,live=dict(api=1,interval=30,expandedSlots=5,pageSeconds=10),
+source=dict(
+    clientId='Iv23lieoBaYRSh5nVJYo',
+    deviceUrl='https://github.com/login/device/code',
+    verifyUrl='https://github.com/login/device',
+    tokenUrl='https://github.com/login/oauth/access_token',
+    manageUrl='https://github.com/apps/ultrabar-github-repos/installations/new',
+    queryUrl='https://api.github.com/graphql',
+    query=('query($after:String){viewer{login repositories(first:50,after:$after,'
+           'ownerAffiliations:[OWNER],isArchived:false){pageInfo{hasNextPage endCursor} nodes{'
+           'name stargazerCount forkCount issues(states:OPEN){totalCount} pullRequests(states:OPEN){totalCount}}}}}'),
+    account='viewer.login',collection='viewer.repositories',name='name',
+    metrics=dict(issues='issues.totalCount',prs='pullRequests.totalCount',stars='stargazerCount',forks='forkCount'),
+    sum=['issues','prs'],selection='repositories',sort='sort',active='onlyOpen',pageSize=5,
+    labels=dict(account='GitHub account',connect='Sign in with GitHub',switch='Switch account',
+                disconnect='Sign out',manage='Manage GitHub access',refresh='Refresh repositories',all='All repositories'))
+panel=dict(api=2,live=dict(api=1,interval=120,expandedSlots=5,pageSeconds=10,desktop=source),
            settings=dict(api=1,fields=[
-               dict(key='connection',type='choice',label='GitHub account',default='connect',
-                    options=[dict(value='connect',label='Sign in with GitHub'),
-                             dict(value='saved',label='Use saved login only'),
-                             dict(value='logout',label='Sign out on this Core')],
-                    help='Deploy, then enter the code shown in the widget preview at github.com/login/device. All cards on this Core share one login.'),
-               dict(key='repositories',type='string',label='Repository names',maxLength=2048,default='',
-                    help='Separate names with commas, e.g. website, docs. Leave blank for all accessible repos. Never enter a token here.'),
+               dict(key='repositories',type='string',label='Repositories',maxLength=2048,default='',
+                    help='Grant access using Manage GitHub access, then refresh repositories.'),
                dict(key='sort',type='choice',label='Sort repositories by',default='total',
                     options=[dict(value=k,label=v) for k,v in [('total','Most open items'),('issues','Most issues'),
                              ('prs','Most pull requests'),('stars','Most stars'),('name','Name (A–Z)')]]),
                dict(key='onlyOpen',type='boolean',label='Only repos with open issues or PRs',default=False)]),
-           help='To switch accounts, deploy Sign out on this Core first. Then select Sign in with GitHub and deploy again.',
+           help='Use Manage GitHub access to install the app or grant private repository access. Shows non-archived repositories you own. All GitHub cards in Studio share this account.',
            layout=layout)
 widget=dict(name='GitHub Repos',id='repos',kind='scene',background=BG,accent=MINT,textColor=INK,studio=panel)
 package=dict(widgetApi=1,runtime='studio-native-v1',widgets=[widget])
