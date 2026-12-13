@@ -23,6 +23,12 @@ public class ReposTest {
         assert pages.getJSONObject(1).getJSONArray("rows").length()==2;
         assert Repos.summarize("sample",repos,"Test1, test1,TEST7").getJSONObject(0).getInt("total")==10;
         assert Repos.summarize("sample",repos,"gone").getJSONObject(0).has("error");
+        repos.get("test7").put("stargazerCount",0);
+        repos.get("test1").put("stargazerCount",900);
+        repos.get("test2").put("issues",new JSONObject().put("totalCount",0)).put("pullRequests",new JSONObject().put("totalCount",0));
+        JSONObject sorted=Repos.summarize("sample",repos,"","stars",true).getJSONObject(0);
+        assert sorted.getInt("count")==6 && sorted.getJSONArray("rows").getJSONObject(0).getString("name").equals("Test1");
+        assert Repos.summarize("sample",repos,"test2","name",true).getJSONObject(0).getInt("count")==0;
         if(args.length>0){
             String token=new BufferedReader(new InputStreamReader(System.in)).readLine();
             JSONArray live=Repos.pages(token,"");

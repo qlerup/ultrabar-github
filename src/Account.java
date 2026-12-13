@@ -27,11 +27,11 @@ final class Account {
 
     private JSONArray stop(String message) throws Exception {
         storage.write(new JSONObject().put("stopped",message));
-        return notice(message,"Open GitHub Repos on Core","Sign in");
+        return notice(message,"Sign out, then sign in again","Deploy");
     }
 
     private JSONArray authorize(JSONObject data,long now) throws Exception {
-        if(data.has("stopped"))return notice(data.getString("stopped"),"Open GitHub Repos on Core","Sign in");
+        if(data.has("stopped"))return notice(data.getString("stopped"),"Sign out, then sign in again","Deploy");
         if(!data.has("device")){
             String client=api.client();
             JSONObject start=api.request("/login/device/code",null,new JSONObject().put("client_id",client));
@@ -69,12 +69,39 @@ final class Account {
     JSONArray pages(long now) throws Exception { return pages(now,false); }
 
     JSONArray pages(long now, boolean all) throws Exception {
+        return pages(now,all,null);
+    }
+
+    // Only the app interprets package settings. Session state never enters a draft.
+    JSONArray widget(long now,JSONObject settings) throws Exception {
         JSONObject data=storage.read();
+        String action=settings.optString("connection","connect");
+        if("logout".equals(action)){
+            // Another placement can still be polling with the previous settings.
+            // Keep the shared account signed out while any card requests it.
+            storage.write(new JSONObject().put("logoutAt",now).put("stopped","Signed out"));
+            return notice("Signed out","Select Sign in with GitHub","Deploy");
+        }
+        if("saved".equals(action) && !data.has("token"))
+            return notice("No saved login","Choose Sign in with GitHub","Deploy");
+        if("connect".equals(action) && data.has("logoutAt")){
+            if(now-data.getLong("logoutAt")<45)
+                return notice("Signed out","Waiting for all cards","Please wait");
+            storage.write(new JSONObject());
+        }
+        return pages(now,false,settings);
+    }
+
+    private JSONArray pages(long now,boolean all,JSONObject settings) throws Exception {
+        JSONObject data=storage.read();
+        String filter=settings==null?(all?"":data.optString("filter","")):settings.optString("repositories","");
+        String sort=settings==null?"total":settings.optString("sort","total");
+        boolean onlyOpen=settings!=null && settings.optBoolean("onlyOpen");
         if(!data.has("token")){
             JSONArray pending=authorize(data,now);
             if(pending!=null)return pending;
         }
-        if(data.optBoolean("manual"))return Repos.pages(data.getString("token"),all?"":data.optString("filter",""));
+        if(data.optBoolean("manual"))return Repos.pages(data.getString("token"),filter,sort,onlyOpen);
         if(data.optLong("expires",0)>0 && now+300>=data.getLong("expires")){
             if(data.optString("refresh","").isEmpty())return stop("Sign in again");
             JSONObject result=api.request("/login/oauth/access_token",null,new JSONObject()
@@ -90,6 +117,6 @@ final class Account {
         long installation=api.installation(token,id);
         if(installation==0)return notice("Choose repositories",GitHub.INSTALL,"Install app");
         Map<String,JSONObject> repos=api.installed(token,installation,id);
-        return Repos.summarize(user.getString("login"),repos,all?"":data.optString("filter",""));
+        return Repos.summarize(user.getString("login"),repos,filter,sort,onlyOpen);
     }
 }

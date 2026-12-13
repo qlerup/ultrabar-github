@@ -17,7 +17,75 @@
           "expandedSlots": 5,
           "pageSeconds": 10
         },
-        "help": "Sign in with the code displayed on Core. Open GitHub Repos on Core to manage your account and repositories.",
+        "settings": {
+          "api": 1,
+          "fields": [
+            {
+              "key": "connection",
+              "type": "choice",
+              "label": "GitHub account",
+              "default": "connect",
+              "options": [
+                {
+                  "value": "connect",
+                  "label": "Sign in with GitHub"
+                },
+                {
+                  "value": "saved",
+                  "label": "Use saved login only"
+                },
+                {
+                  "value": "logout",
+                  "label": "Sign out on this Core"
+                }
+              ],
+              "help": "Deploy, then enter the code shown in the widget preview at github.com/login/device. All cards on this Core share one login."
+            },
+            {
+              "key": "repositories",
+              "type": "string",
+              "label": "Repository names",
+              "maxLength": 2048,
+              "default": "",
+              "help": "Separate names with commas, e.g. website, docs. Leave blank for all accessible repos. Never enter a token here."
+            },
+            {
+              "key": "sort",
+              "type": "choice",
+              "label": "Sort repositories by",
+              "default": "total",
+              "options": [
+                {
+                  "value": "total",
+                  "label": "Most open items"
+                },
+                {
+                  "value": "issues",
+                  "label": "Most issues"
+                },
+                {
+                  "value": "prs",
+                  "label": "Most pull requests"
+                },
+                {
+                  "value": "stars",
+                  "label": "Most stars"
+                },
+                {
+                  "value": "name",
+                  "label": "Name (A–Z)"
+                }
+              ]
+            },
+            {
+              "key": "onlyOpen",
+              "type": "boolean",
+              "label": "Only repos with open issues or PRs",
+              "default": false
+            }
+          ]
+        },
+        "help": "To switch accounts, deploy Sign out on this Core first. Then select Sign in with GitHub and deploy again.",
         "layout": {
           "large": {
             "elements": [
@@ -840,7 +908,7 @@
                     760,
                     500
                   ],
-                  "text": "No active repositories",
+                  "text": "No matching repositories",
                   "size": 26,
                   "bold": false,
                   "align": "center",

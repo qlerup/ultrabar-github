@@ -25,7 +25,7 @@ public final class StudioLiveReceiver extends BroadcastReceiver {
         if(req.getInt("api")!=1 || !"repos".equals(req.getString("widget"))
                 || !"read".equals(req.getString("operation")))return;
         JSONObject reply=new JSONObject().put("api",1).put("revision",req.getString("revision"))
-            .put("pages",Session.read(context));
+            .put("pages",Session.read(context,req.optJSONObject("settings")));
         File tmp=new File(dir,"response.tmp");
         Files.write(tmp.toPath(),reply.toString().getBytes("UTF-8"));
         if(!tmp.renameTo(new File(dir,"response.json")))tmp.delete();

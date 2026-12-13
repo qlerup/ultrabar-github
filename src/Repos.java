@@ -16,6 +16,10 @@ final class Repos {
     }
 
     static JSONArray pages(String token, String filter) throws JSONException {
+        return pages(token,filter,"total",false);
+    }
+
+    static JSONArray pages(String token,String filter,String sort,boolean onlyOpen) throws JSONException {
         String cursor = null, login = "";
         Map<String,JSONObject> repos = new LinkedHashMap<>();
         long start = System.nanoTime();
@@ -62,12 +66,17 @@ final class Repos {
                     cursor=info.getBoolean("hasNextPage")?info.getString("endCursor"):null;
                 } finally { c.disconnect(); }
             } while (cursor!=null);
-            return summarize(login,repos,filter);
+            return summarize(login,repos,filter,sort,onlyOpen);
         } catch (IOException e) { return error("Core offline"); }
         catch (JSONException | IllegalArgumentException e) { return error("Check access"); }
     }
 
     static JSONArray summarize(String login, Map<String,JSONObject> repos, String filter) throws JSONException {
+        return summarize(login,repos,filter,"total",false);
+    }
+
+    static JSONArray summarize(String login, Map<String,JSONObject> repos, String filter,
+                               String sort,boolean onlyOpen) throws JSONException {
         Set<String> selected=new LinkedHashSet<>();
         for (String part:filter.toLowerCase(Locale.ROOT).split(",")) if (!part.trim().isEmpty()) selected.add(part.trim());
         if (!repos.keySet().containsAll(selected)) return error("Repo not found");
@@ -78,12 +87,13 @@ final class Repos {
             int i=node.getJSONObject("issues").getInt("totalCount");
             int p=node.getJSONObject("pullRequests").getInt("totalCount");
             int s=node.getInt("stargazerCount"), f=node.getInt("forkCount");
+            if(onlyOpen && i==0 && p==0)continue;
             issues+=i; prs+=p; stars+=s; forks+=f;
             rows.add(new JSONObject().put("name",node.getString("name")).put("issues",i)
                 .put("prs",p).put("stars",s).put("forks",f).put("total",i+p));
         }
         rows.sort((a,b)->{
-            int order=Integer.compare(b.optInt("total"),a.optInt("total"));
+            int order="name".equals(sort)?0:Integer.compare(b.optInt(sort),a.optInt(sort));
             return order!=0?order:a.optString("name").compareToIgnoreCase(b.optString("name"));
         });
         int count=rows.size(), pages=Math.max(1,(count+4)/5);

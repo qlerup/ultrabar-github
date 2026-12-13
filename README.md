@@ -7,37 +7,41 @@ five appear per page. Pages rotate every ten seconds.
 
 ![Compact GitHub card and five-slot panel with example counts](preview.png)
 
-## Sign in
+## Set up the card in Studio
 
-1. Install GitHub Repos, place the card and deploy it using UltraBar Studio
-   0.52.92 or newer. The existing Live widget API displays the app's output.
-   Core needs internet access. Keep the desktop bridge connected for live cards.
-2. On Core, open GitHub Repos. The first request also starts sign-in when the
-   widget runs. Visit [github.com/login/device](https://github.com/login/device)
-   on a phone or computer and enter the short code shown by the app. Only
-   approve codes from your own device. Check the app name and permissions.
+1. Install GitHub Repos 1.2.0, select the card in the layout and open **Widget
+   settings** on the right. The app supplies these controls in widget.json.
+   Studio 0.52.92 or newer displays the fields and deploys their values.
+2. Select **Sign in with GitHub** under **GitHub account**. Save and Deploy.
+   When there is no saved session, enter the short code shown in the Studio
+   preview at [github.com/login/device](https://github.com/login/device).
+   Only approve a code from your own card. The app runs on Core, which needs
+   internet access. Keep the desktop bridge connected for previews and live cards.
 3. If prompted, [install the GitHub App](https://github.com/apps/ultrabar-github-repos/installations/new)
-   on your personal account. Grant access to the repositories you want to share.
-   Return to Core and tap Refresh or wait for the next update.
-4. Open **Repositories** in GitHub Repos on Core. Select names and save, or use
-   **Use all**. This filter applies to every instance on this Core. Change the
-   installation on GitHub to restrict what the app may access.
+   on your personal account. Grant access only to the repositories you want.
+4. Type names such as `website, docs` in **Repository names**. Leave it empty for
+   all accessible, non-archived repositories you own. Never paste a token here.
+   Choose how to sort the expanded view and whether to hide repos with no open work.
+   Save and Deploy changes. Each card can have a different filter and sort order.
 
-Open the app and tap **Sign in with GitHub** for a fresh code after expiry or
-denial. **Sign out** removes the local session and filter. Revoke authorization
-on GitHub separately to invalidate existing grants.
+Use **Use saved login only** on additional cards that should not start a sign-in.
+All cards share one account. To disconnect, deploy **Sign out on this Core**.
+To reconnect after expiry, denial or a change of account, deploy sign-out, then
+switch back to sign-in. Remove sign-out from all cards and allow up to two
+polls for the new code. Revoke authorization on GitHub separately if needed.
 
 If the card shows **App registration pending**, the publisher still needs to
 register the GitHub App described below. An optional **Use token** button in
 the Core app accepts a fine-grained personal access token with read permissions
-for Issues and Pull requests. Neither route asks the desktop for credentials.
+for Issues and Pull requests. Choose **Use saved login only** in the widget to
+reuse it. Regular Studio settings are stored in drafts and must never contain
+secrets.
 
-### Upgrading from 1.0.0
+### Upgrading
 
-Before upgrading, use **Forget connection** on the old card to remove the old
-desktop token if present. Revoke any old token you no longer need on GitHub.
-Version 1.1 uses a single account and selection on Core. Sign in again and select
-repositories on Core. The app does not import or erase the old desktop credentials.
+Version 1.2 reuses existing 1.1 sessions. The card now takes its repository
+filter from Widget settings. The Android app's own list remains independent.
+Version 1.0 desktop tokens are not imported. Revoke unused tokens on GitHub.
 
 ## Data handling
 

@@ -57,12 +57,24 @@ def expanded():
     card += [text('Stars {item.stars}',[48,758,440,158],19,GOLD,True),
              text('Forks {item.forks}',[500,758,450,158],18,GRAY)]
     header.append(dict(op='grid',source=DATA+'rows',columns=5,gap=10,box=[204,53,785,894],children=card))
-    header.append(text('No active repositories',[205,250,760,500],26,GRAY,unless=DATA+'count'))
+    header.append(text('No matching repositories',[205,250,760,500],26,GRAY,unless=DATA+'count'))
     return [dict(op='group',box=[0,0,1000,1000],children=header,when=DATA+'ready'),*messages(30)]
 
 layout=dict(large=compact(False),small=compact(True),expanded=expanded())
 panel=dict(api=2,live=dict(api=1,interval=30,expandedSlots=5,pageSeconds=10),
-           help='Sign in with the code displayed on Core. Open GitHub Repos on Core to manage your account and repositories.',
+           settings=dict(api=1,fields=[
+               dict(key='connection',type='choice',label='GitHub account',default='connect',
+                    options=[dict(value='connect',label='Sign in with GitHub'),
+                             dict(value='saved',label='Use saved login only'),
+                             dict(value='logout',label='Sign out on this Core')],
+                    help='Deploy, then enter the code shown in the widget preview at github.com/login/device. All cards on this Core share one login.'),
+               dict(key='repositories',type='string',label='Repository names',maxLength=2048,default='',
+                    help='Separate names with commas, e.g. website, docs. Leave blank for all accessible repos. Never enter a token here.'),
+               dict(key='sort',type='choice',label='Sort repositories by',default='total',
+                    options=[dict(value=k,label=v) for k,v in [('total','Most open items'),('issues','Most issues'),
+                             ('prs','Most pull requests'),('stars','Most stars'),('name','Name (A–Z)')]]),
+               dict(key='onlyOpen',type='boolean',label='Only repos with open issues or PRs',default=False)]),
+           help='To switch accounts, deploy Sign out on this Core first. Then select Sign in with GitHub and deploy again.',
            layout=layout)
 widget=dict(name='GitHub Repos',id='repos',kind='scene',background=BG,accent=MINT,textColor=INK,studio=panel)
 package=dict(widgetApi=1,runtime='studio-native-v1',widgets=[widget])
