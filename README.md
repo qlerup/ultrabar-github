@@ -1,6 +1,6 @@
 # GitHub Repos for UltraBar X
 
-Install GitHub Repos 1.4.0 from the UltraBar Store with Studio 0.52.94+
+Install GitHub Repos 1.4.1 from the UltraBar Store with Studio 0.52.94+
 on Windows or Ubuntu. Drag the card onto CoreBAR and select it.
 
 1. Choose **Sign in with GitHub** in Widget settings. Copy the short code
@@ -12,7 +12,9 @@ on Windows or Ubuntu. Drag the card onto CoreBAR and select it.
    requests with read access only.
 3. Choose repositories, sorting and the open-items filter. By default the
    widget includes all accessible non-archived repositories you own.
-   Check the preview and use **Save and Deploy** when ready.
+   Use **Background color** to choose a color for this card. The same color
+   applies to the small, large and expanded views. Check the preview and
+   use **Save and Deploy** when ready.
 4. Tap the card to unfold it across five slots. The total counts open
    issues plus open pull requests. The details show five repositories
    at a time with stars and forks. Pages rotate every 10 seconds.

@@ -83,6 +83,7 @@ panel=dict(api=2,live=dict(api=1,interval=120,expandedSlots=5,pageSeconds=10,des
            settings=dict(api=1,fields=[
                dict(key='repositories',type='string',label='Repositories',maxLength=2048,default='',
                     help='Grant access using Manage GitHub access, then refresh repositories.'),
+               dict(key='background',type='color',label='Background color',default=BG),
                dict(key='sort',type='choice',label='Sort repositories by',default='total',
                     options=[dict(value=k,label=v) for k,v in [('total','Most open items'),('issues','Most issues'),
                              ('prs','Most pull requests'),('stars','Most stars'),('name','Name (A–Z)')]]),

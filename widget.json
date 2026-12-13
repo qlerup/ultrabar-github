@@ -89,6 +89,12 @@
               "help": "Grant access using Manage GitHub access, then refresh repositories."
             },
             {
+              "key": "background",
+              "type": "color",
+              "label": "Background color",
+              "default": "#0d131d"
+            },
+            {
               "key": "sort",
               "type": "choice",
               "label": "Sort repositories by",
