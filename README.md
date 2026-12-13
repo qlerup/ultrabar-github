@@ -1,6 +1,6 @@
 # GitHub Repos for UltraBar X
 
-Install GitHub Repos 1.3.0 from the UltraBar Store with Studio 0.52.93+
+Install GitHub Repos 1.4.0 from the UltraBar Store with Studio 0.52.94+
 on Windows or Ubuntu. Drag the card onto CoreBAR and select it.
 
 1. Choose **Sign in with GitHub** in Widget settings. Copy the short code
@@ -22,6 +22,22 @@ All cards share one account in Studio. Switch account or sign out in the
 panel. Studio protects tokens on the desktop. Account names, repository
 names and counts are visible on the display. Revoke access separately
 in [GitHub settings](https://github.com/settings/apps/authorizations).
+
+## Notifications and paging
+
+Swipe left or right across the expanded card to browse pages of five.
+Manual paging pauses rotation for 30 seconds. Swipe down to close.
+
+Enable or disable **Notify on new issues** and **Notify on new pull requests**
+independently in Widget settings. Both default to on. Save and Deploy.
+The first successful sample establishes a baseline. Each refresh checks the
+latest issue and pull request numbers in all selected repositories, even
+when the open count stays the same. Reopened items do not count as new.
+Core Notifications shows silent banners with repository names. Multiple
+changes may be grouped. Keep Studio connected and Core awake.
+
+Upgrading from 1.3 changes the data query. Sign in again in Studio, then
+Deploy to load swipe support on Core. No new GitHub permissions are needed.
 
 ## Upgrading from 1.2
 

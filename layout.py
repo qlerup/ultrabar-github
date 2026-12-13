@@ -42,7 +42,7 @@ def expanded():
             text(val('total')+' open',[19,378,164,205],34,INK,True,'left'),
             text(val('issues')+' issues',[19,610,78,138],20,MINT,True,'left'),
             text(val('prs')+' PRs',[100,610,82,138],20,PURPLE,True,'left'),
-            text(val('page'),[19,798,162,135],18,GRAY,False,'left'),
+            text('‹  '+val('page')+'  ›',[19,798,162,135],18,GRAY,False,'left'),
             rect([190,60,1,880],'#2d3b4e',0)]
     card=[rect([0,0,1000,1000],TILE,15),
           text('{item.name}',[60,38,880,190],22,INK,True,'left'),
@@ -66,20 +66,30 @@ source=dict(
     queryUrl='https://api.github.com/graphql',
     query=('query($after:String){viewer{login repositories(first:50,after:$after,'
            'ownerAffiliations:[OWNER],isArchived:false){pageInfo{hasNextPage endCursor} nodes{'
-           'name stargazerCount forkCount issues(states:OPEN){totalCount} pullRequests(states:OPEN){totalCount}}}}}'),
+           'name stargazerCount forkCount issues(states:OPEN){totalCount} pullRequests(states:OPEN){totalCount} '
+           'latestIssue:issues(first:1,orderBy:{field:CREATED_AT,direction:DESC}){nodes{number}} '
+           'latestPR:pullRequests(first:1,orderBy:{field:CREATED_AT,direction:DESC}){nodes{number}}}}}}'),
     account='viewer.login',collection='viewer.repositories',name='name',
-    metrics=dict(issues='issues.totalCount',prs='pullRequests.totalCount',stars='stargazerCount',forks='forkCount'),
+    metrics=dict(issues='issues.totalCount',prs='pullRequests.totalCount',stars='stargazerCount',forks='forkCount',
+                 issueNumber='latestIssue.nodes.0.number',prNumber='latestPR.nodes.0.number'),
     sum=['issues','prs'],selection='repositories',sort='sort',active='onlyOpen',pageSize=5,
     labels=dict(account='GitHub account',connect='Sign in with GitHub',switch='Switch account',
                 disconnect='Sign out',manage='Manage GitHub access',refresh='Refresh repositories',all='All repositories'))
-panel=dict(api=2,live=dict(api=1,interval=120,expandedSlots=5,pageSeconds=10,desktop=source),
+panel=dict(api=2,live=dict(api=1,interval=120,expandedSlots=5,pageSeconds=10,desktop=source,swipe=True,
+               changes=dict(issue=dict(metric='issueNumber',enabled='notifyIssues'),
+                            pr=dict(metric='prNumber',enabled='notifyPRs'))),
+           notifications=dict(issue=dict(title='GitHub · New issue',message='New issue activity in {source}',kind='info'),
+                              pr=dict(title='GitHub · New pull request',message='New pull request activity in {source}',kind='info')),
            settings=dict(api=1,fields=[
                dict(key='repositories',type='string',label='Repositories',maxLength=2048,default='',
                     help='Grant access using Manage GitHub access, then refresh repositories.'),
                dict(key='sort',type='choice',label='Sort repositories by',default='total',
                     options=[dict(value=k,label=v) for k,v in [('total','Most open items'),('issues','Most issues'),
                              ('prs','Most pull requests'),('stars','Most stars'),('name','Name (A–Z)')]]),
-               dict(key='onlyOpen',type='boolean',label='Only repos with open issues or PRs',default=False)]),
+               dict(key='onlyOpen',type='boolean',label='Only repos with open issues or PRs',default=False),
+               dict(key='notifyIssues',type='boolean',label='Notify on new issues',default=True),
+               dict(key='notifyPRs',type='boolean',label='Notify on new pull requests',default=True,
+                    help='Silent Core banners for selected repositories. Swipe left or right on the expanded card to browse.')]),
            help='Use Manage GitHub access to install the app or grant private repository access. Shows non-archived repositories you own. All GitHub cards in Studio share this account.',
            layout=layout)
 widget=dict(name='GitHub Repos',id='repos',kind='scene',background=BG,accent=MINT,textColor=INK,studio=panel)

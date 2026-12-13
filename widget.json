@@ -23,7 +23,7 @@
             "tokenUrl": "https://github.com/login/oauth/access_token",
             "manageUrl": "https://github.com/apps/ultrabar-github-repos/installations/new",
             "queryUrl": "https://api.github.com/graphql",
-            "query": "query($after:String){viewer{login repositories(first:50,after:$after,ownerAffiliations:[OWNER],isArchived:false){pageInfo{hasNextPage endCursor} nodes{name stargazerCount forkCount issues(states:OPEN){totalCount} pullRequests(states:OPEN){totalCount}}}}}",
+            "query": "query($after:String){viewer{login repositories(first:50,after:$after,ownerAffiliations:[OWNER],isArchived:false){pageInfo{hasNextPage endCursor} nodes{name stargazerCount forkCount issues(states:OPEN){totalCount} pullRequests(states:OPEN){totalCount} latestIssue:issues(first:1,orderBy:{field:CREATED_AT,direction:DESC}){nodes{number}} latestPR:pullRequests(first:1,orderBy:{field:CREATED_AT,direction:DESC}){nodes{number}}}}}}",
             "account": "viewer.login",
             "collection": "viewer.repositories",
             "name": "name",
@@ -31,7 +31,9 @@
               "issues": "issues.totalCount",
               "prs": "pullRequests.totalCount",
               "stars": "stargazerCount",
-              "forks": "forkCount"
+              "forks": "forkCount",
+              "issueNumber": "latestIssue.nodes.0.number",
+              "prNumber": "latestPR.nodes.0.number"
             },
             "sum": [
               "issues",
@@ -50,6 +52,29 @@
               "refresh": "Refresh repositories",
               "all": "All repositories"
             }
+          },
+          "swipe": true,
+          "changes": {
+            "issue": {
+              "metric": "issueNumber",
+              "enabled": "notifyIssues"
+            },
+            "pr": {
+              "metric": "prNumber",
+              "enabled": "notifyPRs"
+            }
+          }
+        },
+        "notifications": {
+          "issue": {
+            "title": "GitHub · New issue",
+            "message": "New issue activity in {source}",
+            "kind": "info"
+          },
+          "pr": {
+            "title": "GitHub · New pull request",
+            "message": "New pull request activity in {source}",
+            "kind": "info"
           }
         },
         "settings": {
@@ -96,6 +121,19 @@
               "type": "boolean",
               "label": "Only repos with open issues or PRs",
               "default": false
+            },
+            {
+              "key": "notifyIssues",
+              "type": "boolean",
+              "label": "Notify on new issues",
+              "default": true
+            },
+            {
+              "key": "notifyPRs",
+              "type": "boolean",
+              "label": "Notify on new pull requests",
+              "default": true,
+              "help": "Silent Core banners for selected repositories. Swipe left or right on the expanded card to browse."
             }
           ]
         },
@@ -611,7 +649,7 @@
                     162,
                     135
                   ],
-                  "text": "{values.live.data.page}",
+                  "text": "‹  {values.live.data.page}  ›",
                   "size": 18,
                   "bold": false,
                   "align": "left",
